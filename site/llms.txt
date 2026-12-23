@@ -1,0 +1,12 @@
+# FTC Intel
+
+> A free web app for FIRST Tech Challenge (FTC) teams: match scouting, match forecasts, world rankings and alliance selection for the 2026-27 season (BIOBUZZ). No account needed. Not associated with FIRST.
+
+- App: https://ftcintel.com/
+- Enter a team number to open that team's nearest event.
+- Before a match: win chance for each alliance and a short game plan.
+- For any team: average autonomous, teleop and total alliance scores, penalties, OPR, world rank and match history.
+- For alliance selection: teams at the event ranked by fit, and a tracker for picks and declines.
+- Match data comes from FTCScout's public API. World rank is FTCScout's ranking by best OPR; FIRST does not publish one.
+- Win chances and likely finish are estimates made by FTC Intel.
+- Scouting notes and video clips are saved only in the user's browser and are not shared between devices.

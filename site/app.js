@@ -3,6 +3,7 @@ let EV = null, evErr = '', evCode = ls.get('ev', ''), me = ls.get('me', null), s
 let sortK = 'oT', sortD = -1, filter = '', token = 0;
 let weights = ls.get('w', { auto: 35, dc: 40, steady: 10, clean: 10, scout: 5 });
 const main = $('#main'), route = () => (location.hash.slice(1) || 'home').split('/');
+const HOME_TITLE = document.title, TITLES = { matches: 'Matches', match: 'Match', scout: 'Scout a match', picks: 'Alliance picks', teams: 'Teams', world: 'World rankings', compare: 'Compare teams', sources: 'Data sources', sync: 'Match videos' };
 const NAV = [['home', 'Home'], ['matches', 'Matches'], ['scout', 'Scout'], ['picks', 'Picks'], ['teams', 'Teams']];
 const tlink = (n, name) => `<a class="tm" href="#team/${n}"><span><b class="num">${n}</b><small>${esc(name ?? '')}</small></span></a>`;
 const fdate = d => new Date(d + 'T12:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
@@ -18,7 +19,7 @@ function chrome() {
   const r = route()[0], at = evCode ? { team: 'teams', world: 'teams', compare: 'teams', match: 'matches', sync: 'matches' }[r] ?? r : { home: 'setup', team: '' }[r] ?? r;
   /* Event pages only exist once an event is open; until then one tab leads to the event picker. */
   $('#nav').innerHTML = (evCode ? NAV : [['setup', 'Pick your event'], ['compare', 'Compare'], ['world', 'World']]).map(([k, l]) => `<a href="#${k}" ${k === at ? 'aria-current="page"' : ''}>${icon(k)}${l}</a>`).join('');
-  document.body.dataset.p = r; $('#evname').textContent = !evCode ? '' : EV ? EV.name : 'Change event'; netLine();
+  document.body.dataset.p = r; $('#about').hidden = !!evCode || !['home', 'setup'].includes(r); $('#evname').textContent = !evCode ? '' : EV ? EV.name : 'Change event'; netLine();
 }
 const netLine = () => { $('#net').textContent = offline ? 'Offline, saved data' : '' };
 
@@ -37,7 +38,7 @@ async function render() {
   if (needs && !EV) { main.innerHTML = `<h1>No event data</h1><p>${esc(evErr)}</p><div class="row">${btn('retry', 'Try again', { c: 'pri' })}<a class="btn" href="#setup">Choose another event</a></div>`; return }
   if (!needs && evCode && !EV) openEvent(evCode).then(chrome);
   const V = { home: evCode ? vHome : vSetup, sources: vSources, setup: vSetup, teams: vTeams, team: vTeam, matches: vMatches, match: vMatch, scout: vScout, picks: vPicks, world: vWorld, sync: vSync, compare: vCompare }[r] || (evCode ? vHome : vSetup);
-  try { await V(a, b, () => my === token) } catch (e) { if (my === token) main.innerHTML = `<h1>That did not load</h1><p>${esc(e.message)}</p>${btn('retry', 'Try again', { c: 'pri' })}`; console.error(e) }
+  try { await V(a, b, () => my === token); if (my === token) document.title = TITLES[r] ? `${TITLES[r]} | FTC Intel` : r === 'team' ? `Team ${+a} | FTC Intel` : HOME_TITLE } catch (e) { if (my === token) main.innerHTML = `<h1>That did not load</h1><p>${esc(e.message)}</p>${btn('retry', 'Try again', { c: 'pri' })}`; console.error(e) }
 }
 
 /* ---------- setup ---------- */

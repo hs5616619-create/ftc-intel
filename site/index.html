@@ -2,13 +2,37 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101522">
-<title>FTC Intel</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23d8102f' d='M0 0h42L24 64H0z'/%3E%3Cpath fill='%231746c7' d='M46 0h18v64H28z'/%3E%3Cpath fill='%23fff' d='M42 0h4L28 64h-4z'/%3E%3C/svg%3E">
+<title>FTC Intel: FTC scouting and alliance selection</title>
+<meta name="description" content="Free scouting app for FIRST Tech Challenge teams. Look up any FTC team's scores, OPR and world rank, get a game plan for your next match, and rank alliance partners.">
+<link rel="canonical" href="https://ftcintel.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FTC Intel"><meta property="og:url" content="https://ftcintel.com/">
+<meta property="og:title" content="FTC Intel: FTC scouting and alliance selection"><meta property="og:description" content="Free scouting app for FIRST Tech Challenge teams. Look up any FTC team's scores, OPR and world rank, get a game plan for your next match, and rank alliance partners.">
+<meta property="og:image" content="https://ftcintel.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="FTC Intel. Know who to pick.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-180.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"FTC Intel","url":"https://ftcintel.com/","description":"Free scouting app for FIRST Tech Challenge teams. Look up any FTC team's scores, OPR and world rank, get a game plan for your next match, and rank alliance partners.","applicationCategory":"SportsApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="app.css">
 </head><body>
 <header><a href="#home" class="logo">FTC Intel</a><nav id="nav" aria-label="Main"></nav><a id="evname" href="#setup"></a><span id="net" role="status"></span></header>
 <main id="main" tabindex="-1"></main>
+<section id="about">
+<h1>Scouting and alliance selection for FTC teams</h1>
+<p>FTC Intel is a free web app for <i>FIRST</i>® Tech Challenge teams. Type your team number to open your nearest event. It covers the 2026–27 season, BIOBUZZ.</p>
+<h2>What you can do</h2>
+<ul class="facts">
+<li><b>Plan your next match.</b> See each alliance's win chance, what your partner usually does, and which opponent scores the most.</li>
+<li><b>Look up any team.</b> Average autonomous, teleop and total scores, penalties, OPR, world rank and every match this season.</li>
+<li><b>Choose alliance partners.</b> Rank the teams at your event by what matters to you, and track picks and declines during alliance selection.</li>
+<li><b>Scout matches.</b> Record what each robot does, plus pit notes and autonomous videos.</li>
+<li><b>Compare teams.</b> Put up to four teams side by side.</li>
+</ul>
+<h2>Questions</h2>
+<h3>Where does the match data come from?</h3><p>FTCScout's public API. Win chances and likely finish are our own estimates.</p>
+<h3>What is OPR?</h3><p>Offensive power rating. Two robots share every alliance score, so OPR estimates how many of those points one robot adds.</p>
+<h3>Is there an official FTC world ranking?</h3><p>No, <i>FIRST</i> does not publish one. The world rank here is FTCScout's, based on each team's best OPR this season.</p>
+<h3>Do I need an account?</h3><p>No. Your notes are saved in your browser, so they stay on the device you wrote them on.</p>
+</section>
 <footer><p><b>FTC Intel is not associated with, sponsored by or endorsed by <i>FIRST</i>®.</b></p><p style="margin-top:8px">Match data from FTCScout. <a href="#sources">Data sources</a></p><p style="margin-top:8px"><small style="color:inherit"><i>FIRST</i>® and <i>FIRST</i>® Tech Challenge are registered trademarks, and FTC® is a trademark, of <i>FIRST</i>® (<a href="https://www.firstinspires.org">www.firstinspires.org</a>), which is not overseeing, involved with, or responsible for this activity, product, or service.</small></p></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="core.js"></script><script src="ui.js"></script><script src="app.js"></script>

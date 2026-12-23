@@ -10,6 +10,7 @@ header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;display:
 nav{display:flex;gap:2px}nav a{display:flex;align-items:center;padding:4px 13px 0;border-bottom:5px solid transparent;font:700 20px/1 var(--fat);text-decoration:none;color:#c3c8d6;white-space:nowrap}nav svg{display:none}nav a:hover{color:#fff}nav a[aria-current]{color:#fff;border-color:var(--y)}
 #evname{margin-left:auto;align-self:center;font-size:15px;color:#c3c8d6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:10px 0}#evname:hover{color:#fff}#evname:empty,#net:empty{display:none}#net{align-self:center;font-size:14px;color:var(--y);margin-left:auto}#evname:not(:empty)+#net{margin-left:0}
 main{max-width:1156px;margin:auto;padding:30px 18px 70px;outline:0;min-height:70vh}
+#about{max-width:1156px;margin:auto;padding:0 18px 60px}#about h1{font-size:clamp(34px,5vw,54px)}#about .facts,#about p{max-width:760px}#about h3{margin:20px 0 4px}#about[hidden]{display:none}
 footer{background:var(--ink);color:#c3c8d6;padding:22px var(--edge) 28px}footer p{margin:0}
 /* controls */
 button,.btn,input,select,textarea{font:inherit;font-size:16px;color:var(--ink);min-height:46px;border-radius:3px;border:2px solid var(--ink);background:#fff;padding:8px 15px}
