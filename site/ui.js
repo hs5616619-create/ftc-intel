@@ -1,0 +1,5 @@
+'use strict';
+/* Share of ranked teams this one is ahead of, from the real world rank. */
+const beats = (rank, count) => rank && count ? Math.max(0, Math.min(99, Math.floor(100 * (1 - rank / count)))) : null;
+const ICON = { home: 'M3 11l9-8 9 8M6 9v11h12V9M10 20v-6h4v6', setup: 'M4 9h16M7 4v4M17 4v4M4 6h16v14H4zM9 14l2 2 4-4', teams: 'M4 20c0-4 2-6 5-6s5 2 5 6M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7M16 14c3 0 4 2 4 5M15 4.500a3.500 3.500 0 0 1 0 6.200', matches: 'M13 2L4 14h7l-1 8 9-12h-7z', scout: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', picks: 'M9 6h12M9 12h12M9 18h12M3 6l1.500 1.500L7 4.500M3 12l1.500 1.500L7 10.500M3 18l1.500 1.500L7 16.500', compare: 'M3 20V10h5v10zM10 20V4h5v16zM17 20v-7h4v7z', world: 'M7 4h10v6a5 5 0 0 1-10 0zM7 6H3c0 4 2 5 4 5M17 6h4c0 4-2 5-4 5M12 15v4M8 21h8' };
+const icon = k => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;

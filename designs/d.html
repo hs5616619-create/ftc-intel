@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>D. One thing at a time</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef0ea;color:#17201a;font:17px/1.450 Figtree,system-ui,sans-serif}
+.w{max-width:560px;margin:auto;padding:22px 16px 110px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;font-weight:600}header span{color:#5a655d;font-weight:500}
+.c{background:#fff;border-radius:26px;padding:24px;margin-bottom:12px}.h{background:#155d3b;color:#fff;padding:28px 26px 26px}.h small{color:#c5e2d1;font-size:16px}.h h1{font-size:clamp(33px,8vw,44px);line-height:1.080;letter-spacing:-.025em;margin:6px 0 12px;font-weight:700}.h p{margin:0 0 22px;color:#dcefe4}.b{display:block;text-align:center;background:#fff;color:#155d3b;border-radius:16px;padding:16px;font-weight:700;text-decoration:none}
+.q{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.q b{display:block;font-size:31px;letter-spacing:-.03em;font-weight:700}.q span,.r span{color:#5a655d;font-size:15px}
+h2{font-size:18px;margin:0 0 8px;font-weight:700}.r{display:flex;align-items:center;gap:14px;padding:11px 0}.r div{flex:1}.r div span{display:block}.o{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-weight:700;background:#d8efe1;color:#155d3b;flex:none}.o.x{background:#eceeea;color:#5a655d}.r>b{font-size:19px;font-variant-numeric:tabular-nums}
+nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#17201a;border-radius:22px;display:flex;padding:6px;width:min(400px,calc(100% - 32px))}nav a{flex:1;text-align:center;color:#b9c4bc;text-decoration:none;padding:12px 4px;border-radius:17px;font-weight:600;font-size:16px}nav a.on{background:#fff;color:#17201a}
+</style></head><body><div class="w"><header>FTC Intel<span>28919</span></header>
+<section class="c h" id="p"><small>Your best partner</small><h1>27261<br>Code Not Taken</h1><p>About 162 points together. They are strong in teleop.</p><a class="b" href="#o">Add to pick list</a></section>
+<section class="c q"><div><b>1,008</b><span>in the world</span></div><div><b>3rd</b><span>at your meet</span></div><div><b>93</b><span>points a match</span></div></section>
+<section class="c" id="o"><h2>If they're taken</h2><div id="pk"></div></section><section class="c" id="m"><h2>Your last matches</h2><div id="ma"></div></section></div>
+<nav><a class="on" href="#">Home</a><a href="#m">Matches</a><a href="#">Scout</a><a href="#p">Picks</a></nav>
+<script src="data.js"></script><script>
+$('#pk').innerHTML=P.slice(1).map((p,i)=>'<div class="r"><i class="o" style="font-style:normal">'+(i+2)+'</i><div><strong>'+p[0]+' '+p[1]+'</strong><span>'+p[3]+'</span></div><b>'+p[2]+'</b></div>').join('');
+$('#ma').innerHTML=R.slice(0,6).map(m=>'<div class="r"><i class="o '+(m.w?'':'x')+'" style="font-style:normal">'+(m.w?'W':'L')+'</i><div><strong>'+m.q+' with '+m.p+'</strong><span>against '+m.o+'</span></div><b>'+m.us+'–'+m.them+'</b></div>').join('');</script></body></html>

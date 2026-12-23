@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A. Plain words</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font:17px/1.5 "Instrument Sans",system-ui,sans-serif}
+.w{max-width:760px;margin:auto;padding:28px 24px 80px}nav{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:clamp(48px,10vw,110px)}nav a{color:#6b6b6b;text-decoration:none;padding:8px 0}nav a:first-child{color:#111;font-weight:600;margin-right:auto}
+.big{font:400 clamp(32px,6.400vw,54px)/1.180 Newsreader,Georgia,serif;letter-spacing:-.015em;margin:0 0 28px;text-wrap:pretty}.big b{font-weight:400;border-bottom:2px solid #111}
+p{margin:0 0 14px;max-width:60ch}h2{font:400 30px/1.200 Newsreader,Georgia,serif;margin:76px 0 16px}
+.go{display:inline-block;background:#111;color:#fff;text-decoration:none;border-radius:99px;padding:13px 26px;font-weight:600;margin-top:10px}
+.r{display:flex;gap:16px;padding:16px 0;border-top:1px solid #e4e4e4;align-items:baseline}.r span:nth-child(2){flex:1}.r em{font-style:normal;color:#6b6b6b;width:46px}.r strong{font:400 24px/1 Newsreader,serif;font-variant-numeric:lining-nums tabular-nums}.l{color:#8a8a8a}
+@media(max-width:440px){nav{gap:14px;flex-wrap:nowrap;font-size:15px}}
+</style></head><body><div class="w"><nav><a href="#">FTC Intel</a><a href="#m">Matches</a><a href="#p">Picks</a><a href="#s">Scout</a></nav>
+<h1 class="big">You finished <b>3rd</b> at your last meet, winning <b>4 of 6</b>. You score <b>93 points</b> a match, 24 of them in autonomous.</h1>
+<p>That puts team 28919 at 1,008th in the world, ahead of 84% of teams. You gave away no penalty points all season.</p><a class="go" href="#p">See who to pick</a>
+<h2 id="p">Pick 27261, Code Not Taken.</h2><p>You'd score about 162 points together. They're strong in teleop. If they're gone, go for one of these.</p><div id="pk"></div>
+<h2 id="m">Your matches</h2><div id="ma"></div></div>
+<script src="data.js"></script><script>
+$('#pk').innerHTML=P.slice(1).map(p=>'<div class="r"><em>'+p[0]+'</em><span style="padding-left:14px">'+p[1]+'<br><span class="l">'+p[3]+'</span></span><strong>'+p[2]+'</strong></div>').join('');
+$('#ma').innerHTML=R.map(m=>'<div class="r '+(m.w?'':'l')+'"><em>'+m.q+'</em><span>'+(m.w?'Beat ':'Lost to ')+m.o+'<br><span class="l">with '+m.p+', '+m.d+'</span></span><strong>'+m.us+'–'+m.them+'</strong></div>').join('');</script></body></html>

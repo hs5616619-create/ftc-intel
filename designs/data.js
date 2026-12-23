@@ -1,0 +1,4 @@
+/* Real results for team 28919, copied Dec 23, 2026. Scores include penalties. */
+const M=[['Nov 21','Q2','26644','3734, 27261',34,107],['Nov 21','Q8','8626','32088, 11085',42,26],['Nov 21','Q12','3768','127, 31053',42,25],['Nov 21','Q17','30570','23913, 33791',37,26],['Nov 21','Q20','5393','31792, 21127',39,35],['Dec 12','Q5','8626','23381, 26357',49,143],['Dec 12','Q8','27261','32087, 28921',203,61],['Dec 12','Q10','18227','27261, 21127',118,157],['Dec 12','Q17','6832','20347, 8626',55,39],['Dec 12','Q20','28921','30461, 3734',70,55],['Dec 12','Q25','28922','30570, 32832',84,55]].map(([d,q,p,o,us,them])=>({d,q,p,o,us,them,w:us>them}));
+const P=[['27261','Code Not Taken',162,'Strong teleop'],['18227','Area 52',94,'Strong autonomous'],['28922','ITKAN Rangers',86,'Middle of the field']];
+const $=s=>document.querySelector(s),R=M.slice().reverse();

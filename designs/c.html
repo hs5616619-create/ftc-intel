@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C. Quiet dark</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap">
+<style>
+*{box-sizing:border-box}:root{color-scheme:dark}body{margin:0;background:#1b1a1d;color:#efedf0;font:16px/1.500 Geist,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.w{max-width:1080px;margin:auto;padding:26px 24px 80px}nav{display:flex;gap:26px;flex-wrap:wrap;align-items:center}nav a{color:#a29ea8;text-decoration:none;padding:8px 0}nav a:first-child{color:#efedf0;font-weight:500;margin-right:auto}nav a.on{color:#efedf0}
+.t{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-top:clamp(36px,7vw,80px)}h1{font-size:18px;font-weight:400;color:#a29ea8;margin:0}.n{font-size:clamp(76px,15vw,164px);line-height:.95;font-weight:300;letter-spacing:-.055em}.t p{margin:0 0 12px;color:#a29ea8;max-width:30ch}.t p b{color:#efedf0;font-weight:500}
+svg{display:block;width:100%;height:230px;margin:26px 0 6px;overflow:visible}svg text{fill:#a29ea8;font:14px Geist,sans-serif}#rd{color:#a29ea8;min-height:26px;margin:0}#rd b{color:#efedf0;font-weight:500}
+.k{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:56px 0 64px}.k span{color:#a29ea8;display:block}.k b{font-weight:300;font-size:38px;letter-spacing:-.03em}
+h2{font-size:18px;font-weight:500;margin:0 0 10px}.p{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:20px 0;border-top:1px solid #37353b;align-items:center}.p b{font-weight:400;font-size:21px}.p span{color:#a29ea8;display:block}.p strong{font-weight:300;font-size:40px;letter-spacing:-.03em}.p:nth-child(2) b,.p:nth-child(2) strong{color:#ffb8a3}
+@media(max-width:640px){.k{grid-template-columns:1fr 1fr}svg{height:190px}nav{gap:12px;flex-wrap:nowrap;font-size:15px}}
+</style></head><body><div class="w"><nav><a href="#">FTC Intel</a><a class="on" href="#">Home</a><a href="#">Matches</a><a href="#p">Picks</a><a href="#">Scout</a></nav>
+<div class="t"><div><h1>28919, average score</h1><div class="n">93.2</div></div><p><b>More than double</b> your first meet, where you averaged 38.8.</p></div>
+<svg id="g" role="img" aria-label="Score in each of 11 matches"></svg><p id="rd">Filled dots are wins. Tap one for details.</p>
+<div class="k"><div><span>World rank</span><b>1,008</b></div><div><span>Rank here</span><b>3rd</b></div><div><span>Record</span><b>4–2</b></div><div><span>Penalties</span><b>0.0</b></div></div>
+<h2 id="p">Best partners, points together</h2><div id="pk"></div></div>
+<script src="data.js"></script><script>
+$('#pk').outerHTML=P.map(p=>'<div class="p"><div><b>'+p[0]+' '+p[1]+'</b><span>'+p[3]+'</span></div><strong>'+p[2]+'</strong></div>').join('');
+const g=$('#g');function draw(){const w=g.clientWidth,h=g.clientHeight-24,x=i=>8+i*(w-16)/10,y=v=>h-v/210*(h-20);g.innerHTML='<path d="M0 '+h+'H'+w+'" stroke="#37353b"/><path fill="none" stroke="#ffb8a3" stroke-width="2" d="'+M.map((m,i)=>(i?'L':'M')+x(i)+' '+y(m.us)).join('')+'"/>'+M.map((m,i)=>'<circle cx="'+x(i)+'" cy="'+y(m.us)+'" r="5" fill="'+(m.w?'#ffb8a3':'#1b1a1d')+'" stroke="#ffb8a3" stroke-width="2"/><rect data-i="'+i+'" x="'+(x(i)-w/22)+'" width="'+w/11+'" height="'+h+'" fill="transparent"/>').join('')+'<text x="0" y="'+(h+22)+'">Nov 21</text><text x="'+x(5)+'" y="'+(h+22)+'" text-anchor="middle">Dec 12</text>'}
+new ResizeObserver(draw).observe(g);const sh=e=>{const i=e.target.dataset?.i;if(i){const m=M[i];$('#rd').innerHTML='<b>'+m.q+', '+m.us+' to '+m.them+'</b> with '+m.p+', '+m.d}};g.onpointerover=sh;g.onclick=sh;</script></body></html>
